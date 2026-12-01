@@ -5,6 +5,7 @@ use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use base64::Engine;
 use plugin_toolkit::anyhow::{anyhow, bail, Context, Result};
 use plugin_toolkit::client::{Client, Request};
+use plugin_toolkit::scrub::REDACTED;
 use plugin_toolkit::serde::{Deserialize, Serialize};
 use plugin_toolkit::serde_json::{self, json, Value};
 use plugin_toolkit::url;
@@ -309,7 +310,7 @@ pub struct Identity {
 
 impl std::fmt::Debug for Identity {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        const R: &str = "<redacted>";
+        const R: &str = REDACTED;
         f.debug_struct("Identity")
             .field("access_token", &R)
             .field("access_expires", &self.access_expires)
