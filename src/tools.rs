@@ -5,10 +5,12 @@ use crate::endpoint_db;
 
 #[orca_struct(args)]
 pub struct ExportArgs {
-    /// Registered libation endpoint name.
+    #[orca(description = "Registered libation endpoint name.")]
     #[arg(long)]
     pub name: String,
-    /// Only return books whose BookStatus matches (e.g. Liberated, NotLiberated, Error).
+    #[orca(
+        description = "Only return books whose BookStatus matches (e.g. Liberated, NotLiberated, Error)."
+    )]
     #[arg(long)]
     pub status: Option<String>,
 }
@@ -119,10 +121,13 @@ fn load(file: &str) -> Result<Vec<LibationBook>> {
     parse_export(&body).map_err(|_| anyhow!("not a readable Libation JSON export"))
 }
 
-/// List the Audible library from a Libation JSON export: ASIN, title, authors,
-/// narrators, series + order and liberation status. The purchased-audiobook
-/// inventory for gap audits against audiobookshelf/LazyLibrarian.
-#[orca_tool(domain = "libation", verb = "library.list", role = "read")]
+#[orca_tool(
+    id = "01a267e9-3533-7aff-afca-1bcfc6bd1d4f",
+    domain = "libation",
+    verb = "library.list",
+    role = "read",
+    description = "List the Audible library from a Libation JSON export: ASIN, title, authors, narrators, series + order and liberation status. The purchased-audiobook inventory for gap audits against audiobookshelf/LazyLibrarian."
+)]
 async fn libation_library_list(args: ExportArgs, _ctx: &ToolCtx) -> Result<Vec<LibationBook>> {
     let books = load_endpoint(&args.name)?;
     Ok(match args.status {
@@ -134,8 +139,13 @@ async fn libation_library_list(args: ExportArgs, _ctx: &ToolCtx) -> Result<Vec<L
     })
 }
 
-/// Count books in a Libation JSON export by liberation status.
-#[orca_tool(domain = "libation", verb = "library.summary", role = "read")]
+#[orca_tool(
+    id = "01a267e9-3533-7f27-83b6-b719df18a5e4",
+    domain = "libation",
+    verb = "library.summary",
+    role = "read",
+    description = "Count books in a Libation JSON export by liberation status."
+)]
 async fn libation_library_summary(args: ExportArgs, _ctx: &ToolCtx) -> Result<LibationSummary> {
     Ok(summarize(&load_endpoint(&args.name)?))
 }
