@@ -231,14 +231,20 @@ mod tests {
     fn read_tools_are_read_role_and_endpoint_writes_admin() {
         for n in ["libation.library.list", "libation.library.summary"] {
             assert_eq!(
-                plugin_toolkit::dispatch::required_role(n),
+                plugin_toolkit::tool_registry::registered_tools()
+                    .iter()
+                    .find(|t| t.name() == n)
+                    .map(|t| t.required_role()),
                 Some("read"),
                 "{n}"
             );
         }
         for n in ["libation.create", "libation.update", "libation.delete"] {
             assert_eq!(
-                plugin_toolkit::dispatch::required_role(n),
+                plugin_toolkit::tool_registry::registered_tools()
+                    .iter()
+                    .find(|t| t.name() == n)
+                    .map(|t| t.required_role()),
                 Some("admin"),
                 "{n}"
             );

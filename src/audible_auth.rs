@@ -535,7 +535,7 @@ pub fn refresh(identity: &Identity) -> Result<Identity> {
     let req = Request::new("POST", url)
         .header("content-type", "application/x-www-form-urlencoded")
         .body(refresh_body(identity));
-    let resp = Client::new().send(req)?;
+    let resp = Client::new().send(&req)?;
     if !resp.is_success() {
         match serde_json::from_slice::<Value>(&resp.body)
             .ok()
