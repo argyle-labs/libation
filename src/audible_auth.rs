@@ -1,15 +1,14 @@
 use std::collections::BTreeMap;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use base64::Engine;
 use plugin_toolkit::anyhow::{anyhow, bail, Context, Result};
+use plugin_toolkit::base64::base64url_encode;
 use plugin_toolkit::client::{Client, Request};
+use plugin_toolkit::hash::sha256;
 use plugin_toolkit::scrub::REDACTED;
 use plugin_toolkit::serde::{Deserialize, Serialize};
 use plugin_toolkit::serde_json::{self, json, Value};
 use plugin_toolkit::url;
-use sha2::{Digest, Sha256};
 
 const DEVICE_TYPE: &str = "A2CZJZGLK2JJVM";
 const APP_VERSION: &str = "4.60";
@@ -159,7 +158,7 @@ impl LoginRequest {
         let device_serial = device_serial()?;
         let mut verifier = [0u8; 32];
         getrandom::fill(&mut verifier).map_err(|e| anyhow!("rng: {e}"))?;
-        let code_verifier = URL_SAFE_NO_PAD.encode(verifier);
+        let code_verifier = base64url_encode(&verifier);
         Ok(Self::from_parts(
             marketplace,
             with_username,
@@ -174,7 +173,7 @@ impl LoginRequest {
         device_serial: String,
         code_verifier: String,
     ) -> Self {
-        let code_challenge = URL_SAFE_NO_PAD.encode(Sha256::digest(code_verifier.as_bytes()));
+        let code_challenge = base64url_encode(&sha256(code_verifier.as_bytes()));
         Self {
             marketplace,
             with_username,
