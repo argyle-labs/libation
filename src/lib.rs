@@ -4,10 +4,7 @@ pub mod audible_auth;
 pub mod tools;
 
 use plugin_toolkit::clap;
-use plugin_toolkit::service::{
-    BoxFuture, Routes, Runtime, ServiceBackend, ServiceCapability, ServiceError, ServiceStatus,
-    WorkloadSpec,
-};
+use plugin_toolkit::service::{Runtime, ServiceBackend, ServiceCapability};
 
 #[plugin_toolkit::endpoint_resource(plugin = "libation")]
 pub struct LibationEndpoint {
@@ -49,32 +46,6 @@ impl ServiceBackend for LibationBackend {
     }
     fn data_paths(&self) -> Vec<String> {
         vec!["/config".to_string()]
-    }
-
-    fn workload_spec<'a>(
-        &'a self,
-        _runtime: Runtime,
-        _instance: &'a str,
-        _routes: &'a Routes,
-    ) -> BoxFuture<'a, Result<WorkloadSpec, ServiceError>> {
-        Box::pin(async move { Err(ServiceError::unimplemented("libation.workload_spec")) })
-    }
-
-    fn configure<'a>(
-        &'a self,
-        _instance: &'a str,
-        _routes: &'a Routes,
-        _config: &'a str,
-    ) -> BoxFuture<'a, Result<(), ServiceError>> {
-        Box::pin(async move { Err(ServiceError::unimplemented("libation.configure")) })
-    }
-
-    fn status<'a>(
-        &'a self,
-        _instance: &'a str,
-        _routes: &'a Routes,
-    ) -> BoxFuture<'a, Result<ServiceStatus, ServiceError>> {
-        Box::pin(async move { Err(ServiceError::unimplemented("libation.status")) })
     }
 }
 
