@@ -29,8 +29,8 @@ pub struct LibationBook {
     pub length_minutes: i64,
 }
 
-#[orca_struct]
-#[derive(PartialEq, Default)]
+#[orca_struct(default)]
+#[derive(PartialEq)]
 pub struct LibationSummary {
     pub total: usize,
     pub liberated: usize,
