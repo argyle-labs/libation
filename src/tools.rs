@@ -16,7 +16,7 @@ pub struct ExportArgs {
 }
 
 #[orca_struct]
-#[derive(Debug, Clone, PartialEq)]
+#[derive(PartialEq)]
 pub struct LibationBook {
     pub asin: String,
     pub title: String,
@@ -30,7 +30,7 @@ pub struct LibationBook {
 }
 
 #[orca_struct]
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(PartialEq, Default)]
 pub struct LibationSummary {
     pub total: usize,
     pub liberated: usize,
