@@ -1,16 +1,7 @@
-#![allow(clippy::disallowed_types)]
 
-pub mod audible_auth;
-pub mod tools;
+pub mod media;
 
-use plugin_toolkit::clap;
 use plugin_toolkit::service::{Runtime, ServiceBackend, ServiceCapability};
-
-#[plugin_toolkit::endpoint_resource(plugin = "libation")]
-pub struct LibationEndpoint {
-    pub name: String,
-    pub export_path: String,
-}
 
 #[derive(Debug, Clone)]
 pub struct LibationBackend {

@@ -1,6 +1,6 @@
 [package]
 name = "libation"
-version = "0.0.0"
+version = "0.0.9"
 license = "LicenseRef-PolyForm-Strict-1.0.0"
 edition = "2021"
 description = "Audible library downloader — orca service-backend"
@@ -18,8 +18,9 @@ name = "libation"
 path = "src/main.rs"
 
 [dependencies]
-getrandom = "0.4"
-plugin-toolkit = { git = "https://github.com/argyle-labs/orca", branch = "main", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
+plugin-toolkit = { git = "https://github.com/argyle-labs/orca", branch = "feat/core-complete", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
+serde = { version = "1", features = ["derive"] }
+schemars = "1"
 
 [lints.clippy]
 let_underscore_must_use = "deny"
