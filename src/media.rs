@@ -162,5 +162,4 @@ mod tests {
         let body = format!("[{}{{}}]", "{},".repeat(MAX_ROWS - 1));
         assert_eq!(parse_export(&body).unwrap().len(), MAX_ROWS);
     }
-
 }

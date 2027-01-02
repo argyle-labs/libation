@@ -1,4 +1,3 @@
-
 pub mod media;
 
 use plugin_toolkit::service::{Runtime, ServiceBackend, ServiceCapability};
