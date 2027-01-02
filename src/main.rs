@@ -1,11 +1,9 @@
 plugin_toolkit::instrument::bootstrap!();
 
-#[allow(unused_imports)]
-use libation::tools as _;
-
 fn main() -> plugin_toolkit::anyhow::Result<()> {
-    plugin_toolkit::plugin::Plugin::named("libation")
-        .tools(["libation."])
+    plugin_toolkit::plugin::PluginServer::named("libation", plugin_toolkit::plugin_version!())
         .service(libation::LibationBackend::new("libation"))
+        .media(libation::media::LibationMedia)
+        .instance_config::<libation::media::LibationInstance>()
         .serve()
 }
